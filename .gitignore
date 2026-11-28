@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+data/raw_pdfs/*
+!data/raw_pdfs/.gitkeep
+data/indices/*
+!data/indices/.gitkeep
+data/eval/llm_cache/
+.ipynb_checkpoints/

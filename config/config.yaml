@@ -1,0 +1,47 @@
+# All values marked (default) are untuned starting points, not validated results.
+seed: 42
+
+paths:
+  raw_pdfs: data/raw_pdfs
+  extracted: data/extracted
+  chunks: data/chunks
+  indices: data/indices
+  eval: data/eval
+  results: results
+
+ingestion:
+  min_chars_per_page: 50     # below this a page is treated as scanned -> OCR (default)
+  ocr_lang: eng              # use "eng+hin" if corpus has Hindi (needs tesseract-ocr-hin)
+  ocr_dpi: 300
+
+chunking:
+  patterns_file: config/patterns.yaml   # regex patterns, created after seeing real PDFs
+  fixed_tokens: 400          # C1 baseline (default, unvalidated)
+  fixed_overlap: 50
+
+embedding:
+  model_id: BAAI/bge-small-en-v1.5      # switch to a multilingual model if Hindi text
+  normalize: true
+  batch_size: 64
+
+reranker:
+  model_id: cross-encoder/ms-marco-MiniLM-L-6-v2
+  tau: null                  # tuned on validation split
+
+retrieval:
+  N: 20
+  M: 30
+  K: 5
+  rrf_k: 60
+  bm25_k1: 1.5
+  bm25_b: 0.75
+
+generation:
+  temperature: 0.0
+  token_budget: 3000         # B (default)
+  max_retries: 5
+  cache_dir: data/eval/llm_cache
+
+evaluation:
+  val_fraction: 0.4
+  bootstrap_samples: 1000

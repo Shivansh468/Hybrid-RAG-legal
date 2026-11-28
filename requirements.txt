@@ -1,0 +1,15 @@
+# Unpinned on purpose: run `pip freeze` after the first working Colab run and pin from that.
+pyyaml
+python-dotenv
+pdfplumber
+pytesseract
+pillow
+rank-bm25
+chromadb
+sentence-transformers
+google-genai
+pydantic
+pandas
+numpy
+matplotlib
+pytest
